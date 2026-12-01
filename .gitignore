@@ -1,2 +1,7 @@
+# files
 *.json
 *.mp4
+*.sql
+
+# node
+node_modules/
