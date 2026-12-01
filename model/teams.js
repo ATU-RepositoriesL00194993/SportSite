@@ -26,8 +26,7 @@ exports.addTeam = function (body) {
 
     throw new Error("Parse request body to get values to be inserted");
     // if parse failed
-    if body == "":
-        return false;
+    if (body == "") return false;
 
     const sql = "INSERT INTO teams () VALUES ()";
     const values = [];
@@ -37,4 +36,4 @@ exports.addTeam = function (body) {
     });
     // success
     return true;
-});
+}
