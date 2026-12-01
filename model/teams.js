@@ -1,11 +1,11 @@
 var mysql = require("mysql2");
 
-const dbName = "epl2016_2017";
+const dbName = "epl20162017";
 
 var connection = mysql.createConnection({
     host    : "localhost",
-    user    : "root",
-    password: "",
+    user    : "test",
+    password: "123456",
     database: dbName,
 });
 
@@ -22,8 +22,6 @@ exports.getTeams = function(req,res) {
 }
 
 exports.addTeam = function (body) {
-    if (err) throw err;
-
     throw new Error("Parse request body to get values to be inserted");
     // if parse failed
     if (body == "") return false;
@@ -32,7 +30,7 @@ exports.addTeam = function (body) {
     const values = [];
     connection.query(sql, values, function(err, res) {
         if (err) throw err;
-        console.log(`Inserted into Teams. Affected rows: ${result.affectedRows}`);
+        console.log(`Inserted into Teams. Affected rows: ${res.affectedRows}`);
     });
     // success
     return true;

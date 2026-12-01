@@ -37,14 +37,14 @@ app.get("/resultsByWeek{/:year}{/:week}", function(req,res) {
     res.send(undr.where(
         (resultData.results,{year: req.params.year}) &&
         (resultData.results,{week: req.params.week})
-    );
+    ));
 });
 
 app.get("/resultsByTeam{/:team}{/:year}", function(req,res) {
     res.send(undr.where(
         (resultData.results,{team: req.params.team}) &&
         (resultData.results,{year: req.params.year})
-    );
+    ));
 });
 
 // Other
@@ -52,7 +52,7 @@ app.get("/table{/:year}", function(req,res) {
     throw new Error("Not implemented: table by year");
 });
 
-app.get("/matchShotData{/:id}", function(req,res) [
+app.get("/matchShotData{/:id}", function(req,res) {
     throw new Error("Not implemented: matchShotData");
 });
 
