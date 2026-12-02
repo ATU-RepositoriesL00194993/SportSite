@@ -5,11 +5,9 @@
 __Website that reads data about football matches from database and display in nice tables__
 
 
-Frontend -> html + css + js
-
-Backend -> nodejs + express
-
-Database -> mysql
+- Frontend -> html + css + js
+- Backend -> nodejs + express
+- Database -> mysql
 
 ---
 ## Mykhailo Yehrashkin
