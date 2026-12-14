@@ -15,7 +15,7 @@ $(document).ready(function() {
         $(`#${route}RouteButton`).on("click", function() {
             console.log("CLICKED");
             $.getJSON(`http://localhost:3000/${routeExample}`, function(data) {
-                $("#routeResponce > p").text(JSON.stringify(data, null, 4));
+                $("#routeResponce code").text(JSON.stringify(data, null, 4));
             }); 
         });
     });
