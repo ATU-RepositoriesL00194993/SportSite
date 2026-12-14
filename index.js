@@ -3,8 +3,7 @@ let undr = require("underscore");
 let bodyParser = require("body-parser");
 let cors = require("cors");
 
-let teams = require("./model/teams.js");
-let resultData = require("./results.json");
+let db = require("./model/db.js");
 
 let app = express();
 app.use(cors());
@@ -15,7 +14,7 @@ app.use(bodyParser.urlencoded({extend:false}));
 // ROUTES:
 // Teams
 app.get("/teams", function(req,res) {
-    teams.getTeams(req,res);
+    db.getTeams(req,res);
 });
 
 app.post("/teams/add", function(req,res) {
@@ -26,25 +25,19 @@ app.post("/teams/add", function(req,res) {
 
 // Results
 app.get("/results", function(req,res) {
-    res.send(resultData);
+    db.getResults(req,res);
 });
 
 app.get("/results{/:id}", function(req,res) {
-    res.send(undr.where(resultData.results,{id: req.params.id}));
+    db.getResultsById(req,res);
 });
 
 app.get("/resultsByWeek{/:year}{/:week}", function(req,res) {
-    res.send(undr.where(
-        (resultData.results,{year: req.params.year}) &&
-        (resultData.results,{week: req.params.week})
-    ));
+    db.getResultsByWeek(req,res);
 });
 
 app.get("/resultsByTeam{/:team}{/:year}", function(req,res) {
-    res.send(undr.where(
-        (resultData.results,{team: req.params.team}) &&
-        (resultData.results,{year: req.params.year})
-    ));
+    db.getResultsByTeam(req,res);
 });
 
 // Other
