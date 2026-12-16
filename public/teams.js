@@ -24,7 +24,7 @@ $(document).ready(function() {
         </td>
       `);
       row.append($("<td>").text(team.name));
-      // add
+      // add row to table
       tbody.append(row);
     });
   }

@@ -1,3 +1,4 @@
+document.write(`
 <html data-darkreader-mode="dynamic" data-darkreader-scheme="dark" class=" uxoojhrar aqnnpg"><head>
 <meta http-equiv="content-type" content="text/html; charset=windows-1252"><style class="darkreader darkreader--root-vars" media="screen"></style><style class="darkreader darkreader--variables" media="screen">:root {
    --darkreader-neutral-background: var(--darkreader-background-ffffff, #1d1c19);
@@ -359,3 +360,5 @@ embed[type="application/pdf"] { filter: invert(100%) contrast(90%); }</style></h
 </svg>
 
 </body></html>
+
+`);
