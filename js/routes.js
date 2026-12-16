@@ -14,7 +14,10 @@ $(document).ready(function() {
         $(`#${btnId}`).on("click", function() {
             console.log(`${btnId} CLICKED`);
             $.getJSON(`${routeUsage}`, function(data) {
-                $("#routeResponce code").text(JSON.stringify(data, null, 4));
+                let textarea = $("#routeResponce textarea");
+                textarea.text(JSON.stringify(data, null, 4));
+                textarea.css("height", "auto");
+                textarea.css("height", textarea[0].scrollHeight + "px");
             }); 
         });
     });

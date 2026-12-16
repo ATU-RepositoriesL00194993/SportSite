@@ -14,44 +14,44 @@ app.use(bodyParser.urlencoded({extend:false}));
 // ROUTES:
 // Teams
 app.get("/teams", function(req,res) {
-    db.getTeams(req,res);
+  db.getTeams(req,res);
 });
 
 app.post("/teams/add", function(req,res) {
-    let success = teams.addTeam(req.body);
-    if (!success) res.send(400);
-    res.send(201);
+  let success = teams.addTeam(req.body);
+  if (!success) res.send(400);
+  res.send(201);
 });
 
 // Results
 app.get("/results", function(req,res) {
-    db.getResults(req,res);
+  db.getResults(req,res);
 });
 
 app.get("/results{/:id}", function(req,res) {
-    db.getResultsById(req,res);
+  db.getResultsById(req,res);
 });
 
 app.get("/resultsByWeek{/:year}{/:week}", function(req,res) {
-    db.getResultsByWeek(req,res);
+  db.getResultsByWeek(req,res);
 });
 
 app.get("/resultsByTeam{/:team}{/:year}", function(req,res) {
-    db.getResultsByTeam(req,res);
+  db.getResultsByTeam(req,res);
 });
 
 // Other
 app.get("/table{/:year}", function(req,res) {
-    throw new Error("Not implemented: table by year");
+  db.getTable(req,res);
 });
 
 app.get("/matchShotData{/:id}", function(req,res) {
-    throw new Error("Not implemented: matchShotData");
+  db.getMatchShotData(req,res);
 });
 
 
 
 // START SERVER
 let myServer = app.listen(3000, function() {
-    console.log("Server listening on port 3000");
+  console.log("Server listening on port 3000");
 });
