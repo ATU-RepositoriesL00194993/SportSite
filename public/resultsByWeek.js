@@ -1,4 +1,7 @@
 $(document).ready(function() {
+
+  console.log("Note: in database there are no matches for 2016 weeks 22-31");
+  console.log("and 2017 weeks 20-31");
   let tbody = $("tbody");
   let header = $("h1");
 
@@ -6,7 +9,7 @@ $(document).ready(function() {
   let maxWeek = 52;
   let weekSpan = $("#weekSpan");
   let year = 2016;
-  let week = 52;
+  let week = 1;
 
   let results = [];
   generateYearSelect();

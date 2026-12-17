@@ -68,7 +68,7 @@ exports.getResultsByWeek = function(req,res) {
     res.send("[]");
   }
 
-  const sql = "SELECT * FROM matches WHERE YEAR(date) = ? AND WEEK(date) = ?";
+  const sql = "SELECT * FROM matches WHERE season = ? AND WEEK(date) = ?";
   const values = [year, week];
 
   connection.query(sql, values, function(err, rows, fields) {
