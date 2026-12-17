@@ -6,7 +6,7 @@ $(document).ready(function() {
   let maxWeek = 52;
   let weekSpan = $("#weekSpan");
   let year = 2016;
-  let week = 1;
+  let week = 52;
 
   let results = [];
   generateYearSelect();
@@ -132,5 +132,6 @@ $(document).ready(function() {
       });
     });
   }
+  renderPage();
 });
 
