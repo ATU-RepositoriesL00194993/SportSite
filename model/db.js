@@ -124,3 +124,20 @@ exports.getMatchShotData = function(req,res) {
     res.send(JSON.stringify(rows));
   });
 }
+
+exports.getTeamCodes = function(req,res) {
+  let year = req.params.year;
+
+  if (!year) {
+    res.send("[]");
+  }
+
+  const sql = `SELECT m.home, m.homeCode from ${year}table as t join matches as m on t.team = m.home;`;
+
+  connection.query(sql, function(err, rows, fields) {
+      if (err) throw err;
+      res.send(JSON.stringify(rows));
+  });
+}
+
+

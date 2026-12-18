@@ -49,6 +49,10 @@ app.get("/matchShotData{/:id}", function(req,res) {
   db.getMatchShotData(req,res);
 });
 
+app.get("/teamCodes{/:year}", function(req,res) {
+  db.getTeamCodes(req,res);
+});
+
 
 
 // START SERVER

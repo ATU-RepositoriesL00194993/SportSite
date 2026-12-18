@@ -7,7 +7,6 @@ document.write(`
     <a class="nav-link" href="resultsByWeek.html">Results by Week</a>
     <a class="nav-link" href="tables.html">Tables</a>
     <a class="nav-link" href="xTables.html">xTables</a>
-    <a class="nav-link" href="stats.html">Stats</a>
     <a class="nav-link" href="login.html">Login</a>
 </nav>
 <hr>
