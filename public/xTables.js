@@ -56,11 +56,16 @@ $(document).ready(function() {
 
           tbody.empty();
 
-          // sort
+          // bind actual points to xpoints in result
+          let i = 0;
+          for (const r of results) {
+            results.actualPoints = actualResults[i].points;
+            i += 1;
+          }
+
+          // sort by xpts and actualPoints
           const sorted = [...results].sort(function (a,b) {
-            return String(a["team"]).localeCompare(
-              String(b["team"]),
-            );
+            return a.actualPoints - b.actualPoints || a.points - b.points;
           });
 
 
@@ -96,8 +101,7 @@ $(document).ready(function() {
             row.append($("<td>").text(goalsDiff));
 
             // actual points and diff
-            let actualPoints = actualResults[i].points;
-            let ptsDiff = Number(result.points) - Number(actualPoints);
+            let ptsDiff = Number(result.points) - Number(result.actualPoints);
 
             // if actual points less - use ▼
             // if actual points greated - use ▲
@@ -105,7 +109,7 @@ $(document).ready(function() {
             row.append($("<td>").text(result.points));
 
             row.append($("<td>").text("|"));
-            row.append($("<td>").text(actualPoints));
+            row.append($("<td>").text(result.actualPoints));
             let color = (ptsDiff < 0) ? red : green;
             let ptsDiffTD = $("<td>").text(ptsDiff);
             ptsDiffTD.css("color", color);
