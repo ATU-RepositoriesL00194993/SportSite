@@ -3,7 +3,7 @@ $(document).ready(function() {
   let results = [];
   let year = 2016;
   let codes = {};
-  let header = $("h1");
+  let header = $("h1").first();
 
   function generateYearSelect() {
     let select = $("#yearSelect");
@@ -33,7 +33,7 @@ $(document).ready(function() {
   renderTable();
 
   function renderTable() {
-    header.text(`${year} Table`);
+    header.text(`${year} Season Table`);
 
     // get table for year
     $.getJSON(`http://localhost:3000/table/${year}`, function(data) {
@@ -61,10 +61,9 @@ $(document).ready(function() {
           row.append($("<td>").text(i+1));
 
           // link to team page
-          const url = `team.html?team=${result.team}`;
+          const url = `team.html?team=${result.team}&year=${year}`;
           let code = codes[result.team]; 
 
-          // TODO: team.html page
           row.append(`
           <td>
             <img src="../logos/${code}.png" alt="team" class="team-logo">

@@ -2,7 +2,7 @@ $(document).ready(function() {
   let tbody = $("#resultsDiv tbody");
   let results = [];
 
-  function fillTeamsTable(data) {
+  function renderTable() {
     tbody.empty();
 
     // sort
@@ -66,6 +66,6 @@ $(document).ready(function() {
   // read responce onece and store in {teams} list
   $.getJSON("http://localhost:3000/results/", function(data) {
     results = data;
-    fillTeamsTable();
+    renderTable();
   });
 });

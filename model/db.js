@@ -85,7 +85,7 @@ exports.getResultsByTeam = function(req,res) {
     res.send("[]");
   }
 
-  const sql = "SELECT * FROM matches WHERE (home = ? OR away = ?) AND YEAR(date) = ?";
+  const sql = "SELECT * FROM matches WHERE (home = ? OR away = ?) AND season = ?";
   const values = [team, team, year];
 
   connection.query(sql, values, function(err, rows, fields) {
