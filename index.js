@@ -61,6 +61,9 @@ app.get("/users{/:email}", function(req,res) {
   db.getUser(req,res);
 });
 
+// UPDATE table
+app.put("/updateTable", db.updateTable);
+
 // START SERVER
 let myServer = app.listen(3000, function() {
   console.log("Server listening on port 3000");

@@ -22,21 +22,6 @@ exports.getTeams = function(req,res) {
   });
 }
 
-exports.addTeam = function (body) {
-  throw new Error("Parse request body to get values to be inserted");
-  // if parse failed
-  if (body == "") return false;
-
-  const sql = "INSERT INTO teams () VALUES ()";
-  const values = [];
-  connection.query(sql, values, function(err, res) {
-    if (err) throw err;
-    console.log(`Inserted into Teams. Affected rows: ${res.affectedRows}`);
-  });
-  // success
-  return true;
-}
-
 // results
 exports.getResults = function(req,res) {
   connection.query("SELECT * FROM matches", function(err, rows, fields) {
@@ -170,4 +155,30 @@ exports.getUser = function(req,res) {
     if (err) throw err;
     res.send(JSON.stringify(rows));
   });
+}
+
+
+// UPDATE table (admin)
+// update table
+exports.updateTable = function(req, res) {
+
+  const {
+    team, year, played, wins, draws,
+    loses, goalsFor, goalsAg, points
+  } = req.body;
+
+  connection.query(
+    `UPDATE ${year}table
+     SET played = ?, wins = ?, draws = ?, loses = ?,
+         goalsFor = ?, goalsAg = ?, points = ?
+     WHERE team = ?`,
+    [played, wins, draws, loses, goalsFor, goalsAg, points, team, year],
+    function(err, result) {
+      if (err) {
+        // send responce 
+        return res.status(500).send("error");
+      }
+
+      res.json({ success: true, affectedRows: result.affectedRows });
+    });
 }
