@@ -110,6 +110,21 @@ exports.getTable = function(req,res) {
   });
 }
 
+exports.getXTable = function(req,res) {
+  let year = req.params.year;
+
+  if (!year) {
+    res.send("[]");
+  }
+
+  const sql = `SELECT * FROM ${year}xtable`;
+
+  connection.query(sql, function(err, rows, fields) {
+    if (err) throw err;
+    res.send(JSON.stringify(rows));
+  });
+}
+
 exports.getMatchShotData = function(req,res) {
   let id = req.params.id;
 
@@ -140,3 +155,19 @@ exports.getTeamCodes = function(req,res) {
   });
 }
 
+// get login details
+exports.getUser = function(req,res) {
+  let email = req.params.email;
+
+  if (!email) {
+    return "[]";
+  }
+
+  const sql = `SELECT * from users WHERE email = ?;`
+  const values = [email];
+
+  connection.query(sql, values, function(err, rows, fields) {
+    if (err) throw err;
+    res.send(JSON.stringify(rows));
+  });
+}

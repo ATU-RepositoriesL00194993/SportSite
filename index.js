@@ -45,12 +45,20 @@ app.get("/table{/:year}", function(req,res) {
   db.getTable(req,res);
 });
 
+app.get("/xtable{/:year}", function(req,res) {
+  db.getXTable(req,res);
+});
+
 app.get("/matchShotData{/:id}", function(req,res) {
   db.getMatchShotData(req,res);
 });
 
 app.get("/teamCodes{/:year}", function(req,res) {
   db.getTeamCodes(req,res);
+});
+
+app.get("/users{/:email}", function(req,res) {
+  db.getUser(req,res);
 });
 
 // START SERVER
