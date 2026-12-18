@@ -11,7 +11,7 @@ $(document).ready(function() {
     "win"  : "🔴",
     "loss" : "🟢",
     "draw" : "⚫",
-    "empty": "⚪",
+    "blank": "⚪",
   }
 
 
@@ -71,8 +71,60 @@ $(document).ready(function() {
       `);
       row.append($("<td>").text(result.season));
 
-      // generate last 6 results
+      // generate last 6 results BEGIN
       let last6Results = "";
+      // using size because .length is broken due to different emojis length
+      let size = 0;
+
+      // get second team
+      let secondTeam = "";
+      if (result.home != team) {
+        secondTeam = result.home;
+      } else {
+        secondTeam = result.away;
+      }
+
+      // find all uniq teams that faced main team and add to last results
+      for (const r of sorted) {
+        if (size >= 7) {
+          break;
+        }
+        // add | after first
+        if (size == 1) {
+          last6Results += "|";
+          size += 1;
+        }
+
+        let res = "";
+        if (r.home == secondTeam) {
+          if (r.hgoals > r.agoals) {
+            res = resultEmoji["win"]; 
+          } else if (r.hgoals < r.agoals) {
+            res = resultEmoji["loss"]; 
+          } else {
+            res = resultEmoji["draw"]; 
+          }
+        } else if (r.away == secondTeam) {
+          if (r.hgoals > r.agoals) {
+            res = resultEmoji["loss"]; 
+          } else if (r.hgoals < r.agoals) {
+            res = resultEmoji["win"]; 
+          } else {
+            res = resultEmoji["draw"]; 
+          }
+        }
+        if (res != "") {
+          last6Results += res;
+          size += 1;
+        }
+      }
+      // if there are < 6 results -> fill with blank emojis
+      while (size < 7) {
+        last6Results += resultEmoji["blank"];
+        size += 1;
+      }
+      row.append($("<td>").text(last6Results));
+      // generate last 6 result END
 
       // add row to table
       tbody.append(row);
@@ -81,8 +133,8 @@ $(document).ready(function() {
 
   // read responce onece and store in {teams} list
   $.getJSON(`http://localhost:3000/resultsByTeam/${team}/${year}/`, function(data) {
-    results = data;
-    renderTable();
+  results = data;
+  renderTable();
   });
 });
 

@@ -53,9 +53,8 @@ app.get("/teamCodes{/:year}", function(req,res) {
   db.getTeamCodes(req,res);
 });
 
-
-
 // START SERVER
 let myServer = app.listen(3000, function() {
   console.log("Server listening on port 3000");
 });
+
